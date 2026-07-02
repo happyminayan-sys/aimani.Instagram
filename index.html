@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あいまに ヒアリングシート（Instagram代行運用）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;background:#f0f4ff;color:#333;padding:16px;max-width:600px;margin:0 auto}
+.header{background:linear-gradient(135deg,#2c4a7c,#6c8ebf);border-radius:14px;padding:22px 20px;color:white;margin-bottom:18px}
+.header h1{font-size:20px;font-weight:bold}
+.header p{font-size:13px;opacity:.9;margin-top:8px;line-height:1.6}
+.section{background:white;border-radius:12px;padding:20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.sec-title{font-size:15px;font-weight:bold;color:#2c4a7c;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #e8eef7}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.field>label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px;line-height:1.5}
+.req{color:#e74c3c;margin-left:3px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit;background:#fafafa;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#2c4a7c;background:white}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices label{display:flex;align-items:center;gap:10px;font-weight:normal;font-size:15px;cursor:pointer;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;background:#fafafa;transition:all .15s;line-height:1.4}
+.choices label:has(input:checked){border-color:#2c4a7c;background:#e8eef7;font-weight:bold}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:#2c4a7c;flex-shrink:0}
+.hint{font-size:12px;color:#888;margin-top:6px;line-height:1.5}
+.copy-btn{display:block;width:100%;padding:16px;background:#2c4a7c;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px;text-align:center}
+.copy-btn:active{opacity:.85}
+.copied{display:none;background:#e8f5e9;border:1.5px solid #4caf50;border-radius:8px;padding:12px 16px;font-size:13px;margin-top:12px;color:#2e7d32;line-height:1.5}
+.spacer{height:36px}
+.warn{background:#fff7ed;border:1.5px solid #fdba74;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#9a3412;line-height:1.6;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>【あいまに】ヒアリングシート<br><span style="font-size:14px;font-weight:normal;opacity:.9">Instagram代行運用</span></h1>
+  <p>ご記入いただいた内容をもとに、最適な運用プランをご提案します。<br>
+  わからない欄は空欄でも大丈夫です😊<br>
+  最後の「まとめてコピー」ボタンを押してLINEに貼り付けて送ってください。</p>
+</div>
+
+<!-- 基本情報 -->
+<div class="section">
+  <div class="sec-title">📋 基本情報</div>
+
+  <div class="field">
+    <label>お名前（ニックネームでもOK）<span class="req">*</span></label>
+    <input type="text" id="name" placeholder="例：みほさん、田中さん">
+  </div>
+
+  <div class="field">
+    <label>屋号・ビジネス名（ある場合）</label>
+    <input type="text" id="brand" placeholder="例：ネイルサロン Bloom、整体院 なごみ">
+  </div>
+
+  <div class="field">
+    <label>あなたの立場<span class="req">*</span></label>
+    <div class="choices">
+      <label><input type="radio" name="job_type" value="個人事業主・フリーランス">個人事業主・フリーランス（お店・仕事が本業）</label>
+      <label><input type="radio" name="job_type" value="会社員・公務員の副業">会社員・公務員などの副業・兼業</label>
+      <label><input type="radio" name="job_type" value="パート・アルバイトしながら">パート・アルバイトをしながら</label>
+      <label><input type="radio" name="job_type" value="その他">その他</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>業種・お仕事の内容<span class="req">*</span></label>
+    <input type="text" id="business" placeholder="例：ネイルサロン（一人経営）、整体師（訪問型）、介護施設（特養・デイサービスなど）、ハンドメイド作家">
+    <div class="hint">施設・団体の場合は種別も教えてください（例：特養、老健、デイサービス、クリニックなど）。投稿できる内容の判断に使います</div>
+  </div>
+
+  <div class="field">
+    <label>あいまにへの連絡先（LINE IDまたは電話番号）<span class="req">*</span></label>
+    <input type="text" id="contact_id" placeholder="例：LINE ID: bloom_nails　/ 090-XXXX-XXXX">
+    <div class="hint">写真の受け取りや投稿確認のご連絡に使います。LINEのIDは「プロフィール→その他→ID」で確認できます</div>
+  </div>
+
+  <div class="field">
+    <label>InstagramのアカウントID（@から始まるもの）</label>
+    <input type="text" id="ig_id" placeholder="例：@bloom_nails_tsu　/ まだアカウントなし">
+    <div class="hint">アカウントをお持ちでない場合は「まだアカウントなし」と書いてください。開設からご一緒にできます</div>
+  </div>
+
+  <div class="field">
+    <label>集客したいエリア</label>
+    <input type="text" id="area" placeholder="例：三重県全域、名古屋市内、全国オンライン">
+  </div>
+
+  <div class="field">
+    <label>来てほしいお客様のイメージ（ターゲット）</label>
+    <textarea id="target" placeholder="例：30〜40代の女性、子育て中のママ、津市内に住んでいる方、仕事帰りのOLさん など。「まだわからない」でもOKです"></textarea>
+  </div>
+
+  <div class="field">
+    <label>現在のInstagramフォロワー数（だいたいでOK）</label>
+    <input type="text" id="followers" placeholder="例：820人、100人くらい、ほぼゼロ、まだアカウントない">
+  </div>
+
+  <div class="field">
+    <label>今の投稿頻度</label>
+    <div class="choices">
+      <label><input type="radio" name="cur_freq" value="ほぼ投稿していない">ほぼ投稿していない</label>
+      <label><input type="radio" name="cur_freq" value="月1〜2回">月1〜2回</label>
+      <label><input type="radio" name="cur_freq" value="週1回くらい">週1回くらい</label>
+      <label><input type="radio" name="cur_freq" value="週2〜3回">週2〜3回</label>
+      <label><input type="radio" name="cur_freq" value="ほぼ毎日">ほぼ毎日</label>
+    </div>
+  </div>
+</div>
+
+<!-- 投稿の方針 -->
+<div class="section">
+  <div class="sec-title">📱 投稿の方針</div>
+
+  <div class="field">
+    <label>希望する投稿頻度</label>
+    <div class="warn">⚠️ 投稿には毎回お写真が必要です。撮れる枚数より多い回数を選ぶと続かなくなってしまうので、下の「写真を撮れる頻度」と合わせて、無理のないペースを選んでください。迷ったら「おまかせ」でOKです。</div>
+    <div class="choices">
+      <label><input type="radio" name="tgt_freq" value="週1回（月4投稿）">週1回（月4投稿）</label>
+      <label><input type="radio" name="tgt_freq" value="週2回（月8投稿）">週2回（月8投稿）</label>
+      <label><input type="radio" name="tgt_freq" value="週3回（月12投稿）">週3回（月12投稿）</label>
+      <label><input type="radio" name="tgt_freq" value="週4回以上">週4回以上</label>
+      <label><input type="radio" name="tgt_freq" value="おまかせ">おまかせ</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>顔出しについて<span class="req">*</span></label>
+    <div class="warn">💡 お顔や雰囲気が見える投稿は「どんな人か」が伝わり、信頼・親近感につながりやすいです。とはいえ無理は禁物。後ろ姿・横顔・手元だけでも工夫できますので、ご無理のない範囲で選んでください。</div>
+    <div class="choices">
+      <label><input type="radio" name="face" value="顔出しOK（正面・笑顔など）">顔出しOK（正面・笑顔など）</label>
+      <label><input type="radio" name="face" value="後ろ姿・横顔・雰囲気ならOK">後ろ姿・横顔・雰囲気ならOK</label>
+      <label><input type="radio" name="face" value="手元・作業風景のみ（顔は映さない）">手元・作業風景のみ（顔は映さない）</label>
+      <label><input type="radio" name="face" value="顔出しNG">顔出しNG</label>
+      <label><input type="radio" name="face" value="まだ決まっていない">まだ決まっていない</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>お問い合わせ・ご予約の窓口<span class="req">*</span></label>
+    <div class="warn">⚠️ おすすめは1〜2つに絞ることです。窓口が多いと、投稿を見た方が「どこから連絡すればいいの？」と迷ってしまい、かえって問い合わせが減ってしまいます。一番返信しやすいものを選んでください。</div>
+    <div class="choices">
+      <label><input type="checkbox" name="contact" value="InstagramのDM">InstagramのDM</label>
+      <label><input type="checkbox" name="contact" value="LINE">LINE（公式またはプライベート）</label>
+      <label><input type="checkbox" name="contact" value="電話">電話</label>
+      <label><input type="checkbox" name="contact" value="メール">メール</label>
+      <label><input type="checkbox" name="contact" value="ホームページ・予約サイト">ホームページ・予約サイト</label>
+      <label><input type="checkbox" name="contact" value="まだ決まっていない">まだ決まっていない（あいまにに相談したい）</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>料金・メニューの公開<span class="req">*</span></label>
+    <div class="choices">
+      <label><input type="radio" name="price" value="金額を投稿に書いてOK">金額を投稿に書いてOK</label>
+      <label><input type="radio" name="price" value="「〇〇円〜」などの概算ならOK">「〇〇円〜」などの概算ならOK</label>
+      <label><input type="radio" name="price" value="公開NG（「詳しくはDMで」にする）">公開NG（「詳しくはDMで」にする）</label>
+      <label><input type="radio" name="price" value="要相談">要相談</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>投稿前の確認<span class="req">*</span></label>
+    <div class="choices">
+      <label><input type="radio" name="check_post" value="毎回確認してから投稿してほしい">毎回確認してから投稿してほしい</label>
+      <label><input type="radio" name="check_post" value="一任でOK（確認なしで投稿OK）">一任でOK（確認なしで投稿OK）</label>
+      <label><input type="radio" name="check_post" value="おまかせ">おまかせ</label>
+    </div>
+  </div>
+</div>
+
+<!-- 発信内容 -->
+<div class="section">
+  <div class="sec-title">✨ 発信内容</div>
+
+  <div class="field">
+    <label>Instagramで達成したいこと<span class="req">*</span>（複数選択OK）</label>
+    <div class="choices">
+      <label><input type="checkbox" name="goal" value="フォロワーを増やしたい">フォロワーを増やしたい</label>
+      <label><input type="checkbox" name="goal" value="来店・予約を増やしたい">来店・予約を増やしたい</label>
+      <label><input type="checkbox" name="goal" value="問い合わせを増やしたい">問い合わせを増やしたい</label>
+      <label><input type="checkbox" name="goal" value="お店・自分を知ってもらいたい">お店・自分を知ってもらいたい（認知度）</label>
+      <label><input type="checkbox" name="goal" value="リピーターを増やしたい">リピーターを増やしたい</label>
+      <label><input type="checkbox" name="goal" value="継続することが目標">とにかく継続することが目標</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>発信したい雰囲気・トーン（複数選択OK）</label>
+    <div class="choices">
+      <label><input type="checkbox" name="tone" value="親しみやすく・気軽に">親しみやすく・気軽に</label>
+      <label><input type="checkbox" name="tone" value="プロらしく・信頼感重視">プロらしく・信頼感重視</label>
+      <label><input type="checkbox" name="tone" value="おしゃれ・スタイリッシュ">おしゃれ・スタイリッシュ</label>
+      <label><input type="checkbox" name="tone" value="温かみ・ほっこり系">温かみ・ほっこり系</label>
+      <label><input type="checkbox" name="tone" value="明るく・元気に">明るく・元気に</label>
+      <label><input type="checkbox" name="tone" value="おまかせ">おまかせ</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>発信したいこと・アピールしたいこと</label>
+    <textarea id="pr" placeholder="例：他のお店と違うこだわり、得意なこと、お客様に知ってほしいことなど、自由に書いてください"></textarea>
+  </div>
+
+  <div class="field">
+    <label>載せたくないこと・NGなこと</label>
+    <textarea id="ng" placeholder="例：職場名や病院名は出せない、競合店の名前はNG、プライベートな写真は載せたくない、など"></textarea>
+  </div>
+</div>
+
+<!-- 写真 -->
+<div class="section">
+  <div class="sec-title">📸 写真・素材について</div>
+
+  <div class="field">
+    <label>写真の送り方</label>
+    <div class="choices">
+      <label><input type="radio" name="photo_send" value="LINEで送る">LINEで送る</label>
+      <label><input type="radio" name="photo_send" value="Googleドライブで共有">Googleドライブで共有</label>
+      <label><input type="radio" name="photo_send" value="どちらでもOK">どちらでもOK</label>
+      <label><input type="radio" name="photo_send" value="まだ決まっていない">まだ決まっていない</label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>写真を撮るタイミング・頻度（だいたいでOK）</label>
+    <textarea id="photo_timing" placeholder="例：施術後に毎回撮っている、月2〜3枚くらいなら撮れる、まとめて月初に撮りたい、など"></textarea>
+  </div>
+</div>
+
+<!-- その他 -->
+<div class="section">
+  <div class="sec-title">💬 その他・ご要望</div>
+  <div class="field">
+    <label>気になること・要望・何でも自由にどうぞ</label>
+    <textarea id="other" placeholder="「こんなアカウントにしたい」「過去に失敗した経験がある」「何を書けばいいか全然わからない」など、何でもOKです"></textarea>
+  </div>
+</div>
+
+<button class="copy-btn" onclick="copyAll()">📋 まとめてコピーしてLINEで送る</button>
+<div class="copied" id="copied">✅ コピーしました！LINEを開いて、トーク画面で長押し→「貼り付け」して送ってください😊</div>
+<div class="spacer"></div>
+
+<script>
+function v(id){return(document.getElementById(id)?.value||'').trim()||'未記入'}
+function r(name){const e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:'未回答'}
+function c(name){const es=document.querySelectorAll(`input[name="${name}"]:checked`);return es.length?Array.from(es).map(e=>e.value).join('・'):'未選択'}
+
+function copyAll(){
+const t=`📋 あいまに ヒアリングシート
+━━━━━━━━━━━━━━
+
+【基本情報】
+お名前：${v('name')}
+屋号・ビジネス名：${v('brand')}
+立場：${r('job_type')}
+業種・仕事内容：${v('business')}
+あいまにへの連絡先：${v('contact_id')}
+InstagramアカウントID：${v('ig_id')}
+集客エリア：${v('area')}
+ターゲット客層：
+${v('target')}
+フォロワー数：${v('followers')}
+現在の投稿頻度：${r('cur_freq')}
+
+━━━━━━━━━━━━━━
+
+【投稿の方針】
+希望投稿頻度：${r('tgt_freq')}
+顔出し：${r('face')}
+問い合わせ窓口：${c('contact')}
+料金・メニュー公開：${r('price')}
+投稿前の確認：${r('check_post')}
+
+━━━━━━━━━━━━━━
+
+【発信内容】
+目標：${c('goal')}
+雰囲気・トーン：${c('tone')}
+
+発信したいこと・アピールポイント：
+${v('pr')}
+
+載せたくないこと・NG：
+${v('ng')}
+
+━━━━━━━━━━━━━━
+
+【写真・素材】
+写真の送り方：${r('photo_send')}
+撮影タイミング：
+${v('photo_timing')}
+
+━━━━━━━━━━━━━━
+
+【その他・要望】
+${v('other')}
+
+━━━━━━━━━━━━━━
+以上です。よろしくお願いします！`;
+
+  navigator.clipboard.writeText(t).then(()=>{show()}).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);show();
+  });
+}
+function show(){
+  const el=document.getElementById('copied');
+  el.style.display='block';
+  setTimeout(()=>{el.style.display='none'},5000);
+}
+</script>
+</body>
+</html>
