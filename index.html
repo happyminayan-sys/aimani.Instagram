@@ -37,7 +37,7 @@ input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:#2c4a
   <h1>【あいまに】ヒアリングシート<br><span style="font-size:14px;font-weight:normal;opacity:.9">Instagram代行運用</span></h1>
   <p>ご記入いただいた内容をもとに、最適な運用プランをご提案します。<br>
   わからない欄は空欄でも大丈夫です😊<br>
-  最後の「まとめてコピー」ボタンを押してLINEに貼り付けて送ってください。</p>
+  最後の「まとめてコピー」ボタンを押して、LINEまたはメールの返信に貼り付けて送ってください。</p>
 </div>
 
 <!-- 基本情報 -->
@@ -71,9 +71,9 @@ input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:#2c4a
   </div>
 
   <div class="field">
-    <label>あいまにへの連絡先（LINE IDまたは電話番号）<span class="req">*</span></label>
-    <input type="text" id="contact_id" placeholder="例：LINE ID: bloom_nails　/ 090-XXXX-XXXX">
-    <div class="hint">写真の受け取りや投稿確認のご連絡に使います。LINEのIDは「プロフィール→その他→ID」で確認できます</div>
+    <label>あいまにへの連絡先（LINE ID・メールアドレス・電話番号のいずれか）<span class="req">*</span></label>
+    <input type="text" id="contact_id" placeholder="例：LINE ID: bloom_nails　/ mail@example.com　/ 090-XXXX-XXXX">
+    <div class="hint">写真の受け取りや投稿確認のご連絡に使います。LINEのIDは「プロフィール→その他→ID」で確認できます。メールでやり取り中の方はそのメールアドレスでOKです</div>
   </div>
 
   <div class="field">
@@ -238,8 +238,8 @@ input[type=radio],input[type=checkbox]{width:18px;height:18px;accent-color:#2c4a
   </div>
 </div>
 
-<button class="copy-btn" onclick="copyAll()">📋 まとめてコピーしてLINEで送る</button>
-<div class="copied" id="copied">✅ コピーしました！LINEを開いて、トーク画面で長押し→「貼り付け」して送ってください😊</div>
+<button class="copy-btn" onclick="copyAll()">📋 まとめてコピーする（LINE・メールどちらでも送れます）</button>
+<div class="copied" id="copied">✅ コピーしました！LINEのトーク画面またはメールの返信に「貼り付け」して送ってください😊</div>
 <div class="spacer"></div>
 
 <script>
